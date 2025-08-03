@@ -209,4 +209,6 @@ __marimo__/
 # Project specific directories
 export-svg-to-pdf/svg/
 export-svg-to-pdf/pdf/
+src/svg/
+src/pdf/
 .vs/
