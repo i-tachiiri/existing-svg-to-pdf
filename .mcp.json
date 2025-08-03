@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "puppeteer": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@jaenster/puppeteer-mcp-claude"],
+      "env": {
+        "PUPPETEER_HEADLESS": "false"
+      }
+    }
+  }
+}

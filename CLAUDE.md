@@ -1,89 +1,140 @@
-# CLAUDE: SVGファイルをPDFにバッチ変換するCLIバッチアプリ
+# Development Guidelines
 
-## ?? 概要（Purpose）
+This document contains critical information about working with this codebase. Follow these guidelines precisely.
 
-このアプリケーションは、特定の命名規則に従ったSVGファイル群を、
-"プリント名＋カテゴリ（問題・回答）"ごとにグループ化し、
-番号順にPDF化するPythonバッチプログラムです。
+## Core Development Rules
 
-## ?? ディレクトリ構成
+1. Package Management
 
-```
-.
-├── batch/
-│   └── svg_to_pdf.py        # メインスクリプト
-├── CLAUDE.md                # このドキュメント
-├── claude.yaml              # CLIコマンド定義
-├── requirements.txt         # 依存ライブラリ
-└── output/                  # 出力PDFディレクトリ
-```
+   - ONLY use uv, NEVER pip
+   - Installation: `uv add package`
+   - Running tools: `uv run tool`
+   - Upgrading: `uv add --dev package --upgrade-package package`
+   - FORBIDDEN: `uv pip install`, `@latest` syntax
 
-## ?? 対象ファイル命名規則
+2. Code Quality
 
-SVGファイル名は以下の形式で命名されていることを前提とします：
+   - Type hints required for all code
+   - Public APIs must have docstrings
+   - Functions must be focused and small
+   - Follow existing patterns exactly
+   - Line length: 120 chars maximum
 
-```
-[プリント名]-[3桁番号]-[問題|回答].svg
-例: 2桁と1桁のかけ算-001-問題.svg
-```
+3. Testing Requirements
+   - Framework: `uv run --frozen pytest`
+   - Async testing: use anyio, not asyncio
+   - Coverage: test edge cases and errors
+   - New features require tests
+   - Bug fixes require regression tests
 
-* `プリント名`: テーマや教材名（例：2桁と1桁のかけ算）
-* `番号`: ページ番号（ゼロ埋め推奨）
-* `カテゴリ`: 「問題」または「回答」
+- For commits fixing bugs or adding features based on user reports add:
 
-## ?? 使用方法（How to Use）
+  ```bash
+  git commit --trailer "Reported-by:<name>"
+  ```
 
-### 1. 必要なライブラリのインストール
+  Where `<name>` is the name of the user.
 
-```bash
-pip install -r requirements.txt
-```
+- For commits related to a Github issue, add
 
-### 2. 実行
+  ```bash
+  git commit --trailer "Github-Issue:#<number>"
+  ```
 
-```bash
-python batch/svg_to_pdf.py
-```
+- NEVER ever mention a `co-authored-by` or similar aspects. In particular, never
+  mention the tool used to create the commit message or PR.
 
-## ?? 設定
+## Pull Requests
 
-スクリプト内で以下の定数を設定可能です：
+- Create a detailed message of what changed. Focus on the high level description of
+  the problem it tries to solve, and how it is solved. Don't go into the specifics of the
+  code unless it adds clarity.
 
-```python
-INPUT_DIR = Path("F:/work/svg")       # SVG入力ディレクトリ
-OUTPUT_DIR = Path("F:/work/pdf")      # 出力PDFディレクトリ
-```
+- Always add `jerome3o-anthropic` and `jspahrsummers` as reviewer.
 
-## ?? PDF出力仕様
+- NEVER ever mention a `co-authored-by` or similar aspects. In particular, never
+  mention the tool used to create the commit message or PR.
 
-* 同一プリント名＆カテゴリ（問題・回答）ごとに1つのPDFを出力
-* ページ順は番号（昇順）で並べる
-* 出力ファイル名は `[プリント名]-[カテゴリ].pdf`
+## Python Tools
 
-  * 例: `2桁と1桁のかけ算-問題.pdf`
+## Code Formatting
 
-## ?? CLI定義（claude.yaml）
+1. Ruff
 
-```yaml
-commands:
-  - name: svg2pdf
-    description: SVGファイルをバッチでPDFに変換する
-    entry: batch.svg_to_pdf:main
-```
+   - Format: `uv run --frozen ruff format .`
+   - Check: `uv run --frozen ruff check .`
+   - Fix: `uv run --frozen ruff check . --fix`
+   - Critical issues:
+     - Line length (88 chars)
+     - Import sorting (I001)
+     - Unused imports
+   - Line wrapping:
+     - Strings: use parentheses
+     - Function calls: multi-line with proper indent
+     - Imports: split into multiple lines
 
-## ?? 開発方針
+2. Type Checking
 
-* `svglib`, `reportlab` を用いてPDF変換を行う
-* 拡張性を意識し、他のバッチジョブと同居可能な構成
-* ファイル名のパターン解析に正規表現を使用
+   - Tool: `uv run --frozen pyright`
+   - Requirements:
+     - Explicit None checks for Optional
+     - Type narrowing for strings
+     - Version warnings can be ignored if checks pass
 
-## ? 環境
+3. Pre-commit
+   - Config: `.pre-commit-config.yaml`
+   - Runs: on git commit
+   - Tools: Prettier (YAML/JSON), Ruff (Python)
+   - Ruff updates:
+     - Check PyPI versions
+     - Update config rev
+     - Commit config first
 
-* Python 3.10+
-* Windows 10+
-* `svglib==1.5.1`
-* `reportlab==4.0.4`
+## Error Resolution
 
----
+1. CI Failures
 
-以上の仕様に従って、教育用素材等のSVG資産を効率的にPDF化できます。拡張や運用のご相談があれば、お気軽にお申し付けください。
+   - Fix order:
+     1. Formatting
+     2. Type errors
+     3. Linting
+   - Type errors:
+     - Get full line context
+     - Check Optional types
+     - Add type narrowing
+     - Verify function signatures
+
+2. Common Issues
+
+   - Line length:
+     - Break strings with parentheses
+     - Multi-line function calls
+     - Split imports
+   - Types:
+     - Add None checks
+     - Narrow string types
+     - Match existing patterns
+   - Pytest:
+     - If the tests aren't finding the anyio pytest mark, try adding PYTEST_DISABLE_PLUGIN_AUTOLOAD=""
+       to the start of the pytest run command eg:
+       `PYTEST_DISABLE_PLUGIN_AUTOLOAD="" uv run --frozen pytest`
+
+3. Best Practices
+   - Check git status before commits
+   - Run formatters before type checks
+   - Keep changes minimal
+   - Follow existing patterns
+   - Document public APIs
+   - Test thoroughly
+
+## Exception Handling
+
+- **Always use `logger.exception()` instead of `logger.error()` when catching exceptions**
+  - Don't include the exception in the message: `logger.exception("Failed")` not `logger.exception(f"Failed: {e}")`
+- **Catch specific exceptions** where possible:
+  - File ops: `except (OSError, PermissionError):`
+  - JSON: `except json.JSONDecodeError:`
+  - Network: `except (ConnectionError, TimeoutError):`
+- **Only catch `Exception` for**:
+  - Top-level handlers that must not crash
+  - Cleanup blocks (log at debug level)

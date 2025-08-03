@@ -24,9 +24,6 @@
     <Compile Include="export_svg_to_pdf.py" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="CLAUDE.md" />
-    <Content Include="README.md" />
-    <Content Include="REQUIREMENT.md" />
     <Content Include="settings.json" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
