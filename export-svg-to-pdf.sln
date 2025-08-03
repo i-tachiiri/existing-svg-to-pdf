@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "export-svg-to-pdf", "export-svg-to-pdf\export-svg-to-pdf.pyproj", "{D4510B97-E0B9-4425-8969-8A4EF160ABB1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D4510B97-E0B9-4425-8969-8A4EF160ABB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4510B97-E0B9-4425-8969-8A4EF160ABB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F02C7822-DBBA-48A7-91F2-243EBC46CAC1}
+	EndGlobalSection
+EndGlobal

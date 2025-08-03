@@ -1,0 +1,18 @@
+{
+  "allowedTools": [
+    "Edit", // �t�@�C���̓ǂݏ��������
+    "Bash(*)", // ���ׂĂ�Bash�R�}���h����i���́j
+    "Bash(git commit:*)", // Git�̃R�~�b�g�����
+    "Bash(git push)", // Git��Push�����
+    "Bash(git pull)", // Git��Pull�����
+    "Bash(pip install *)", // pip�o�R��Python�p�b�P�[�W�̃C���X�g�[�������
+    "mcp__puppeteer__puppeteer_navigate", // Puppeteer�ɂ��i�r�Q�[�V���������
+    "mcp__python__python_execute", // Python�X�N���v�g�̎��s�����
+    "mcp__filesystem__write_file", // �t�@�C���̏������݂���i�ڍא���p�j
+    "mcp__filesystem__read_file", // �t�@�C���̓ǂݎ������
+    "mcp__filesystem__list_directory", // �f�B���N�g���̒��g��ꗗ�\��
+    "mcp__filesystem__delete_file", // �t�@�C���폜�����
+    "mcp__terminal__run_command", // �^�[�~�i���R�}���h�S�ʂ����
+    "gh" // GitHub CLI (gh) �o�R�̑�������
+  ]
+}
